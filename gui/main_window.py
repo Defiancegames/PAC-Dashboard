@@ -1,13 +1,16 @@
 from PyQt6.QtCore import QObject, pyqtSignal
 from PyQt6.QtWidgets import (
     QMainWindow,
-    QTabWidget
+    QTabWidget,
+    QMessageBox
 )
 
 from gui.source_files_tab import SourceFilesTab
 from gui.rules_tab import RulesTab
 from gui.run_tab import RunTab
-
+from version import APP_VERSION
+from config.update_checker import (
+    check_for_updates)
 
 class SettingsEvents(QObject):
 
@@ -21,6 +24,9 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.settings = settings
+
+        self.setWindowTitle(
+            f"PAC Dashboard v{APP_VERSION}")
 
         self.events = SettingsEvents()
 
@@ -68,3 +74,30 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(
             tabs
         )
+
+        self.check_updates()
+
+    def check_updates(self):
+
+        update_info = check_for_updates()
+
+        if not update_info:
+            return
+
+        if update_info["update_available"]:
+
+            QMessageBox.information(
+                self,
+                "Update Available",
+                f"""
+                Current Version:
+                {update_info['current']}
+
+                Latest Version:
+                {update_info['latest']}
+
+                Please download the latest version
+                from GitHub: 
+                https://github.com/Defiancegames/PAC-Dashboard/releases. 
+                """
+            )

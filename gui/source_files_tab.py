@@ -1,4 +1,5 @@
 import shutil
+import sys
 from pathlib import Path
 
 from PyQt6.QtWidgets import (
@@ -88,11 +89,19 @@ class SourceFilesTab(QWidget):
         self.settings = settings
         self.events = events
 
-        self.base_path = (
-            Path(__file__)
-            .resolve()
-            .parent.parent
-        )
+        if getattr(sys, "frozen", False):
+
+            self.base_path = Path(
+                sys._MEIPASS
+            )
+
+        else:
+
+            self.base_path = (
+                Path(__file__)
+                .resolve()
+                .parent.parent
+            )
 
         main_layout = QVBoxLayout()
 
