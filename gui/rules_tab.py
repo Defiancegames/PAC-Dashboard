@@ -5,7 +5,6 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout,
     QPushButton,
-    QFileDialog,
     QMessageBox,
     QLabel,
     QComboBox,
@@ -14,7 +13,8 @@ from PyQt6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QLineEdit,
-    QGroupBox
+    QGroupBox,
+    QSpinBox
 )
 
 from config.settings_manager import (
@@ -257,6 +257,39 @@ class RuleEditor(QWidget):
         )
 
         #
+        # Cohort Size
+        #
+
+        cohort_group = QGroupBox(
+            "Cohort Size"
+        )
+
+        cohort_layout = QVBoxLayout()
+
+        self.cohort_spin = QSpinBox()
+
+        self.cohort_spin.setMinimum(1)
+        self.cohort_spin.setMaximum(999)
+
+        cohort_layout.addWidget(
+            QLabel(
+                "Number of patients to include"
+            )
+        )
+
+        cohort_layout.addWidget(
+            self.cohort_spin
+        )
+
+        cohort_group.setLayout(
+            cohort_layout
+        )
+
+        layout.addWidget(
+            cohort_group
+        )
+
+        #
         # Save
         #
 
@@ -465,13 +498,24 @@ class RuleEditor(QWidget):
             )
         )
 
+        self.cohort_spin.setValue(
+            config.get(
+                "cohort_size",
+                20
+            )
+        )
+
     def save(self):
 
         self.settings[
             "workstreams"
         ][self.workstream] = {
 
-            "rules": self.rules,
+            "cohort_size":
+            self.cohort_spin.value(),
+
+            "rules":
+            self.rules,
 
             "sort_column":
             self.sort_combo.currentText(),
@@ -482,10 +526,6 @@ class RuleEditor(QWidget):
             "severe_efi":
             self.severe_cb.isChecked()
         }
-
-        save_settings(
-            self.settings
-        )
 
         self.events.settings_changed.emit()
 
@@ -585,30 +625,6 @@ class RulesTab(QWidget):
 
         button_row = QHBoxLayout()
 
-        # export_btn = QPushButton(
-        #     "Export Workstream Rules"
-        # )
-
-        # import_btn = QPushButton(
-        #     "Import Workstream Rules"
-        # )
-
-        # export_btn.clicked.connect(
-        #     self.export_settings
-        # )
-
-        # import_btn.clicked.connect(
-        #     self.import_settings
-        # )
-
-        # button_row.addWidget(
-        #     export_btn
-        # )
-
-        # button_row.addWidget(
-        #     import_btn
-        # )
-
         button_row.addStretch()
 
         layout.addLayout(
@@ -616,78 +632,3 @@ class RulesTab(QWidget):
         )
 
         self.setLayout(layout)
-
-    # def export_settings(self):
-
-    #     filename, _ = (
-    #         QFileDialog.getSaveFileName(
-    #             self,
-    #             "Export Rules",
-    #             "",
-    #             "JSON Files (*.json)"
-    #         )
-    #     )
-
-    #     if not filename:
-    #         return
-
-    #     payload = {
-    #         "workstreams":
-    #         self.settings["workstreams"]
-    #     }
-
-    #     with open(
-    #         filename,
-    #         "w",
-    #         encoding="utf-8"
-    #     ) as f:
-
-    #         json.dump(
-    #             payload,
-    #             f,
-    #             indent=4
-    #         )
-
-    #     QMessageBox.information(
-    #         self,
-    #         "Exported",
-    #         "Rules exported successfully."
-    #     )
-
-    # def import_settings(self):
-
-    #     filename, _ = (
-    #         QFileDialog.getOpenFileName(
-    #             self,
-    #             "Import Rules",
-    #             "",
-    #             "JSON Files (*.json)"
-    #         )
-    #     )
-
-    #     if not filename:
-    #         return
-
-    #     with open(
-    #         filename,
-    #         "r",
-    #         encoding="utf-8"
-    #     ) as f:
-
-    #         payload = json.load(f)
-
-    #     self.settings[
-    #         "workstreams"
-    #     ] = payload[
-    #         "workstreams"
-    #     ]
-
-    #     save_settings(
-    #         self.settings
-    #     )
-
-    #     QMessageBox.information(
-    #         self,
-    #         "Imported",
-    #         "Rules imported. Restart application to reload tabs."
-    #     )

@@ -41,6 +41,7 @@ def default_settings():
         "workstreams": {
 
             "upstream": {
+                "cohort_size":20,
                 "rules": [{
                     "field": "age",
                     "operator": ">=",
@@ -52,6 +53,7 @@ def default_settings():
             },
 
             "downstream": {
+                "cohort_size":20,
                 "rules": [],
                 "sort_column": "percent_change",
                 "moderate_efi": True,
@@ -59,6 +61,7 @@ def default_settings():
             },
 
             "ot": {
+                "cohort_size":20,
                 "rules": [],
                 "sort_column": "brave_complexity_score",
                 "moderate_efi": False,
@@ -84,7 +87,16 @@ def load_settings():
 
             settings = json.load(f)
 
-        return settings
+            settings = merge_defaults(
+                settings,
+                default_settings()
+            )
+
+            save_settings(
+                settings
+            )
+
+            return settings
 
     settings = default_settings()
 
@@ -112,3 +124,34 @@ def save_settings(settings):
             f,
             indent=4
         )
+
+def merge_defaults(
+    existing,
+    defaults = default_settings()
+):
+    """
+    Recursively add any missing settings
+    from defaults into existing.
+    """
+
+    if not isinstance(existing, dict):
+        return existing
+
+    for key, value in defaults.items():
+
+        if key not in existing:
+
+            existing[key] = value
+
+        elif (
+            isinstance(value, dict)
+            and
+            isinstance(existing[key], dict)
+        ):
+
+            merge_defaults(
+                existing[key],
+                value
+            )
+
+    return existing

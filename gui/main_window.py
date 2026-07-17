@@ -7,7 +7,7 @@ from PyQt6.QtWidgets import (
 )
 
 from PyQt6.QtGui import QAction
-from config.settings_manager import save_settings
+from config.settings_manager import save_settings, merge_defaults
 from gui.source_files_tab import SourceFilesTab
 from gui.rules_tab import RulesTab
 from gui.run_tab import RunTab
@@ -130,11 +130,6 @@ class MainWindow(QMainWindow):
             self
         )
 
-        # template_action = QAction(
-        #     "Download EMIS Template",
-        #     self
-        # )
-
         exit_action = QAction(
             "Exit",
             self
@@ -147,10 +142,6 @@ class MainWindow(QMainWindow):
         export_action.triggered.connect(
             self.export_settings
         )
-
-        # template_action.triggered.connect(
-        #     self.export_emis_template
-        # )
 
         exit_action.triggered.connect(
             self.close
@@ -165,10 +156,6 @@ class MainWindow(QMainWindow):
         )
 
         file_menu.addSeparator()
-
-        # file_menu.addAction(
-        #     template_action
-        # )
 
         file_menu.addSeparator()
 
@@ -257,6 +244,7 @@ class MainWindow(QMainWindow):
         self.settings.clear()
         self.settings.update(imported)
 
+        self.settings = merge_defaults(self.settings)
         save_settings(
             self.settings
         )

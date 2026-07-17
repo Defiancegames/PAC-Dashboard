@@ -366,7 +366,12 @@ def generate_dashboard(
             ],
             ascending=False
         )
-        .head(30)
+        .head(
+            upstream.get(
+                "cohort_size",
+                30
+            )
+        )
     )
 
     downstream_full = (
@@ -387,7 +392,12 @@ def generate_dashboard(
                 pac_upstream_df.index
             )
         ]
-        .head(30)
+        .head(
+            downstream.get(
+                "cohort_size",
+                30
+            )
+        )
     )
 
     pac_ot_df = (
@@ -400,7 +410,12 @@ def generate_dashboard(
             ],
             ascending=False
         )
-        .head(30)
+        .head(
+            ot.get(
+                "cohort_size",
+                30
+            )
+        )
     )
 
     counts_df = pd.DataFrame({

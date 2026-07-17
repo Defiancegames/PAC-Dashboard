@@ -19,9 +19,23 @@ def main():
 
     settings = load_settings()
 
-    window = MainWindow(
-        settings
-    )
+    try:
+
+        window = MainWindow(
+            settings
+        )
+
+    except Exception as ex:
+
+        from PyQt6.QtWidgets import QMessageBox
+
+        QMessageBox.critical(
+            None,
+            "Startup Error",
+            str(ex)
+        )
+
+        raise
 
     window.show()
 
