@@ -585,29 +585,29 @@ class RulesTab(QWidget):
 
         button_row = QHBoxLayout()
 
-        export_btn = QPushButton(
-            "Export Workstream Rules"
-        )
+        # export_btn = QPushButton(
+        #     "Export Workstream Rules"
+        # )
 
-        import_btn = QPushButton(
-            "Import Workstream Rules"
-        )
+        # import_btn = QPushButton(
+        #     "Import Workstream Rules"
+        # )
 
-        export_btn.clicked.connect(
-            self.export_settings
-        )
+        # export_btn.clicked.connect(
+        #     self.export_settings
+        # )
 
-        import_btn.clicked.connect(
-            self.import_settings
-        )
+        # import_btn.clicked.connect(
+        #     self.import_settings
+        # )
 
-        button_row.addWidget(
-            export_btn
-        )
+        # button_row.addWidget(
+        #     export_btn
+        # )
 
-        button_row.addWidget(
-            import_btn
-        )
+        # button_row.addWidget(
+        #     import_btn
+        # )
 
         button_row.addStretch()
 
@@ -617,77 +617,77 @@ class RulesTab(QWidget):
 
         self.setLayout(layout)
 
-    def export_settings(self):
+    # def export_settings(self):
 
-        filename, _ = (
-            QFileDialog.getSaveFileName(
-                self,
-                "Export Rules",
-                "",
-                "JSON Files (*.json)"
-            )
-        )
+    #     filename, _ = (
+    #         QFileDialog.getSaveFileName(
+    #             self,
+    #             "Export Rules",
+    #             "",
+    #             "JSON Files (*.json)"
+    #         )
+    #     )
 
-        if not filename:
-            return
+    #     if not filename:
+    #         return
 
-        payload = {
-            "workstreams":
-            self.settings["workstreams"]
-        }
+    #     payload = {
+    #         "workstreams":
+    #         self.settings["workstreams"]
+    #     }
 
-        with open(
-            filename,
-            "w",
-            encoding="utf-8"
-        ) as f:
+    #     with open(
+    #         filename,
+    #         "w",
+    #         encoding="utf-8"
+    #     ) as f:
 
-            json.dump(
-                payload,
-                f,
-                indent=4
-            )
+    #         json.dump(
+    #             payload,
+    #             f,
+    #             indent=4
+    #         )
 
-        QMessageBox.information(
-            self,
-            "Exported",
-            "Rules exported successfully."
-        )
+    #     QMessageBox.information(
+    #         self,
+    #         "Exported",
+    #         "Rules exported successfully."
+    #     )
 
-    def import_settings(self):
+    # def import_settings(self):
 
-        filename, _ = (
-            QFileDialog.getOpenFileName(
-                self,
-                "Import Rules",
-                "",
-                "JSON Files (*.json)"
-            )
-        )
+    #     filename, _ = (
+    #         QFileDialog.getOpenFileName(
+    #             self,
+    #             "Import Rules",
+    #             "",
+    #             "JSON Files (*.json)"
+    #         )
+    #     )
 
-        if not filename:
-            return
+    #     if not filename:
+    #         return
 
-        with open(
-            filename,
-            "r",
-            encoding="utf-8"
-        ) as f:
+    #     with open(
+    #         filename,
+    #         "r",
+    #         encoding="utf-8"
+    #     ) as f:
 
-            payload = json.load(f)
+    #         payload = json.load(f)
 
-        self.settings[
-            "workstreams"
-        ] = payload[
-            "workstreams"
-        ]
+    #     self.settings[
+    #         "workstreams"
+    #     ] = payload[
+    #         "workstreams"
+    #     ]
 
-        save_settings(
-            self.settings
-        )
+    #     save_settings(
+    #         self.settings
+    #     )
 
-        QMessageBox.information(
-            self,
-            "Imported",
-            "Rules imported. Restart application to reload tabs."
-        )
+    #     QMessageBox.information(
+    #         self,
+    #         "Imported",
+    #         "Rules imported. Restart application to reload tabs."
+    #     )
