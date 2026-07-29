@@ -25,3 +25,12 @@ Built using:
 - Dashboard generation (exports to excel)
 - Import/export rule sets
 - Settings stored in AppData
+
+
+## How to use
+Download Emis templates if needed (available in app)
+Import them in to emis and run them
+export the files as excel files and ensure the options for override hidden and exclude headers are ticked
+link up the exported files in app to the relvent practices.
+select your cohort rules
+generate the dashboard.
